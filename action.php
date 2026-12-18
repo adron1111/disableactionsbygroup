@@ -13,7 +13,9 @@ if (!defined('DOKU_LF')) define('DOKU_LF', "\n");
 if (!defined('DOKU_TAB')) define('DOKU_TAB', "\t");
 if (!defined('DOKU_PLUGIN')) define('DOKU_PLUGIN',DOKU_INC.'lib/plugins/');
 
-require_once DOKU_PLUGIN.'action.php';
+if (!class_exists('DokuWiki_Action_Plugin')) {
+    require_once DOKU_PLUGIN.'action.php';
+}
 
 class action_plugin_disableactionsbygroup extends DokuWiki_Action_Plugin {
 
